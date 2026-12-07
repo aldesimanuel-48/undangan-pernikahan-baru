@@ -1014,7 +1014,9 @@ const form = document.getElementById("form-ucapan");
 console.log("FORM BUKU TAMU BERHASIL DIBACA");
 const status = document.getElementById("status-ucapan");
 const tombol = document.getElementById("tombol-kirim");
-
+tombol.addEventListener("click", function() {
+  status.textContent = "TOMBOL BERHASIL DITEKAN!";
+});
 function tampilkanDaftar(data) {
   const pertama = document.getElementById("daftar-ucapan-1");
   const kedua = document.getElementById("daftar-ucapan-2");
