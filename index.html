@@ -632,23 +632,37 @@ KIRIM UCAPAN
 </footer>
 
 <script>
-function bukaUndangan() {
- document.getElementById("sampul").style.display = "none"; 
-  const musik = document.getElementById("musik");
 
+function bukaUndangan() {
+  const sampul = document.getElementById("sampul");
+  const musik = document.getElementById("musik");
+  const awal = document.getElementById("awal-undangan");
+
+  // Buka kunci halaman
   document.documentElement.classList.remove("terkunci");
   document.body.classList.remove("terkunci");
 
+  // Sembunyikan sampul
+  if (sampul) {
+    sampul.style.display = "none";
+  }
+
+  // Putar musik setelah tombol ditekan
   if (musik) {
     musik.play().catch(function(error) {
       console.log("Musik belum dapat diputar:", error);
     });
   }
-document.getElementById("awal-undangan").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-});
+
+  // Geser ke bagian awal undangan
+  if (awal) {
+    awal.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 }
+
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
