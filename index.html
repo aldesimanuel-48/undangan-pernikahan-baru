@@ -797,7 +797,7 @@ function muatUcapan() {
 
   const script = document.createElement("script");
   script.id = "scriptUcapan";
-  script.src = SCRIPT_URL + "?callback=tampilkanUcapan";
+  script.src = SCRIPT_URL + "?callback=tampilkanUcapan&t=" + Date.now();
   document.body.appendChild(script);
 }
 
