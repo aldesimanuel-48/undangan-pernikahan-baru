@@ -985,6 +985,7 @@ const hiasanSalam = document.getElementById("hiasan-salam");
   </div>
 </section>
 
+
 <script type="module">
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -1011,13 +1012,25 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const form = document.getElementById("form-ucapan");
-console.log("FORM BUKU TAMU BERHASIL DIBACA");
 const status = document.getElementById("status-ucapan");
 const tombol = document.getElementById("tombol-kirim");
+const inputNama = document.getElementById("nama-tamu");
+const inputUcapan = document.getElementById("isi-ucapan");
 
-tombol.addEventListener("click", async function() {
-  const nama = document.getElementById("nama-tamu").value.trim();
-  const ucapan = document.getElementById("isi-ucapan").value.trim();
+const pertama = document.getElementById("daftar-ucapan-1");
+const kedua = document.getElementById("daftar-ucapan-2");
+
+if (!form || !status || !tombol || !inputNama ||
+    !inputUcapan || !pertama || !kedua) {
+  throw new Error("Elemen buku tamu tidak ditemukan. Periksa ID HTML.");
+}
+
+// MENGIRIM UCAPAN
+tombol.addEventListener("click", async function(e) {
+  e.preventDefault();
+
+  const nama = inputNama.value.trim();
+  const ucapan = inputUcapan.value.trim();
 
   if (!nama || !ucapan) {
     status.textContent = "Nama dan ucapan harus diisi.";
@@ -1046,44 +1059,8 @@ tombol.addEventListener("click", async function() {
   }
 });
 
-tombol.addEventListener("click", async function(e) {
-  e.preventDefault();
-
-  const nama = document.getElementById("nama-tamu").value.trim();
-  const ucapan = document.getElementById("isi-ucapan").value.trim();
-
-  if (!nama || !ucapan) {
-    status.textContent = "Nama dan ucapan harus diisi.";
-    return;
-  }
-
-  tombol.disabled = true;
-  status.textContent = "Mengirim ucapan...";
-
-  try {
-    await addDoc(collection(db, "ucapan"), {
-      nama: nama,
-      ucapan: ucapan,
-      waktu: serverTimestamp()
-    });
-
-    form.reset();
-    status.textContent = "Terima kasih! Ucapan berhasil dikirim ❤️";
-
-  } catch (error) {
-    console.error(error);
-    status.textContent = "Gagal mengirim: " + error.message;
-
-  } finally {
-    tombol.disabled = false;
-  }
-});
-
-  
+// MENAMPILKAN UCAPAN
 function tampilkanDaftar(data) {
-  const pertama = document.getElementById("daftar-ucapan-1");
-  const kedua = document.getElementById("daftar-ucapan-2");
-
   pertama.replaceChildren();
   kedua.replaceChildren();
 
@@ -1111,16 +1088,7 @@ function tampilkanDaftar(data) {
   data.forEach(item => kedua.appendChild(buatItem(item)));
 }
 
-    form.reset();
-    status.textContent = "Terima kasih! Ucapan berhasil dikirim ❤️";
-  } catch (error) {
-    console.error(error);
-    status.textContent = "Ucapan belum berhasil dikirim. Periksa koneksi atau aturan Firebase.";
-  } finally {
-    tombol.disabled = false;
-  }
-});
-
+// MEMANTAU FIRESTORE SECARA REALTIME
 onSnapshot(collection(db, "ucapan"), snapshot => {
   const data = snapshot.docs.map(doc => doc.data());
 
@@ -1132,11 +1100,15 @@ onSnapshot(collection(db, "ucapan"), snapshot => {
 
   tampilkanDaftar(data);
   status.textContent = "Ucapan dan doa dari keluarga serta sahabat ❤️";
+
 }, error => {
-  console.error(error);
-  status.textContent = "Belum dapat memuat ucapan. Periksa aturan akses Firebase.";
+  console.error("Kesalahan membaca Firebase:", error);
+  status.textContent =
+    "Belum dapat memuat ucapan. Periksa aturan akses Firebase.";
 });
+
 </script>
+
 
 </body>
 </html>
