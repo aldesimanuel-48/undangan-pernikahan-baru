@@ -663,6 +663,9 @@ document.querySelectorAll(".fade").forEach(el => {
 });
  
 
+
+const SCRIPT_URL = "https://script.google.com/a/macros/guru.smk.belajar.id/s/AKfycbyMhxq6oxhlFAPiKuveEv5TIL-znMfKUyTFIg9mEWiZidgluxLKXkFppdzho4RJKA75Pg/exec";
+
 function kirimUcapan() {
   const nama = document.getElementById("namaTamu").value.trim();
   const ucapan = document.getElementById("ucapanTamu").value.trim();
@@ -672,21 +675,14 @@ function kirimUcapan() {
     return;
   }
 
-  const url = "https://script.google.com/macros/s/AKfycbx9IDiBKgRficPq5rGCZO89eX7DX0RZ1-9mTUR3x-hbWRYITAGLY1uUkM3EsuSarqyeDw/exec";
-
-  let iframe = document.getElementById("kirimTamuFrame");
-
-  if (!iframe) {
-    iframe = document.createElement("iframe");
-    iframe.name = "kirimTamuFrame";
-    iframe.id = "kirimTamuFrame";
-    iframe.style.display = "none";
-    document.body.appendChild(iframe);
-  }
+  const iframe = document.createElement("iframe");
+  iframe.name = "kirimTamuFrame";
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
 
   const form = document.createElement("form");
   form.method = "POST";
-  form.action = url;
+  form.action = SCRIPT_URL;
   form.target = "kirimTamuFrame";
   form.style.display = "none";
 
@@ -701,6 +697,7 @@ function kirimUcapan() {
   form.appendChild(inputNama);
   form.appendChild(inputUcapan);
   document.body.appendChild(form);
+
   form.submit();
   form.remove();
 
@@ -711,8 +708,14 @@ function kirimUcapan() {
     "https://wa.me/6281354632767?text=" + encodeURIComponent(pesan),
     "_blank"
   );
-}
 
+  document.getElementById("namaTamu").value = "";
+  document.getElementById("ucapanTamu").value = "";
+
+  alert("Terima kasih! Ucapan sedang dikirim ❤️");
+
+  setTimeout(muatUcapan, 3000);
+}
 
 function tampilkanUcapan(data) {
   const tempat = document.getElementById("tempatUcapan");
@@ -721,7 +724,7 @@ function tampilkanUcapan(data) {
   const jumlah = document.getElementById("jumlahUcapan");
 
   if (!Array.isArray(data)) {
-    tempat.innerHTML = "<p>Ucapan belum dapat dimuat.</p>";
+    tempat.textContent = "Ucapan belum dapat dimuat.";
     return;
   }
 
@@ -732,7 +735,7 @@ function tampilkanUcapan(data) {
   tempat.innerHTML = "";
 
   if (data.length === 0) {
-    tempat.innerHTML = "<p style='text-align:center;'>Belum ada ucapan dari tamu.</p>";
+    tempat.textContent = "Belum ada ucapan dari tamu.";
     return;
   }
 
@@ -763,21 +766,25 @@ function tampilkanUcapan(data) {
 }
 
 function muatUcapan() {
+  const lama = document.getElementById("scriptUcapan");
+  if (lama) lama.remove();
+
   const script = document.createElement("script");
-
-  script.src = "https://script.google.com/macros/s/AKfycbx9IDiBKgRficPq5rGCZO89eX7DX0RZ1-9mTUR3x-hbWRYITAGLY1uUkM3EsuSarqyeDw/exec?callback=tampilkanUcapan";
-
+  script.id = "scriptUcapan";
+  script.src = SCRIPT_URL + "?callback=tampilkanUcapan";
   document.body.appendChild(script);
 }
 
 muatUcapan();
+
 function hitungMundur() {
   const tujuan = new Date("2026-12-15T10:00:00+08:00").getTime();
   const sekarang = new Date().getTime();
   const selisih = tujuan - sekarang;
 
   if (selisih <= 0) {
-    document.getElementById("countdown").innerHTML = "HARI BAHAGIA TELAH TIBA ❤️";
+    document.getElementById("countdown").innerHTML =
+      "HARI BAHAGIA TELAH TIBA ❤️";
     return;
   }
 
@@ -796,7 +803,6 @@ function hitungMundur() {
 
 hitungMundur();
 setInterval(hitungMundur, 1000);
-</script>
 
 <style>
 #bunga-terbang {
