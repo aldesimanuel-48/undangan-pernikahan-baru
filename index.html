@@ -1015,6 +1015,37 @@ console.log("FORM BUKU TAMU BERHASIL DIBACA");
 const status = document.getElementById("status-ucapan");
 const tombol = document.getElementById("tombol-kirim");
 
+tombol.addEventListener("click", async function() {
+  const nama = document.getElementById("nama-tamu").value.trim();
+  const ucapan = document.getElementById("isi-ucapan").value.trim();
+
+  if (!nama || !ucapan) {
+    status.textContent = "Nama dan ucapan harus diisi.";
+    return;
+  }
+
+  tombol.disabled = true;
+  status.textContent = "Mengirim ucapan...";
+
+  try {
+    await addDoc(collection(db, "ucapan"), {
+      nama: nama,
+      ucapan: ucapan,
+      waktu: serverTimestamp()
+    });
+
+    form.reset();
+    status.textContent = "Terima kasih! Ucapan berhasil dikirim ❤️";
+
+  } catch (error) {
+    console.error("Kesalahan Firebase:", error);
+    status.textContent = "Gagal mengirim: " + error.message;
+
+  } finally {
+    tombol.disabled = false;
+  }
+});
+
 tombol.addEventListener("click", async function(e) {
   e.preventDefault();
 
@@ -1079,24 +1110,6 @@ function tampilkanDaftar(data) {
   data.forEach(item => pertama.appendChild(buatItem(item)));
   data.forEach(item => kedua.appendChild(buatItem(item)));
 }
-
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const nama = document.getElementById("nama-tamu").value.trim();
-  const ucapan = document.getElementById("isi-ucapan").value.trim();
-
-  if (!nama || !ucapan) return;
-
-  tombol.disabled = true;
-  status.textContent = "Mengirim ucapan...";
-
-  try {
-    await addDoc(collection(db, "ucapan"), {
-      nama: nama,
-      ucapan: ucapan,
-      waktu: serverTimestamp()
-    });
 
     form.reset();
     status.textContent = "Terima kasih! Ucapan berhasil dikirim ❤️";
