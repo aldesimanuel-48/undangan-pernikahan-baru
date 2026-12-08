@@ -333,17 +333,30 @@ margin:15px 0;">
 </div>
 <p style="margin-top:35px;">Kepada Yth.</p>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const parameter = new URLSearchParams(window.location.search);
-  const namaTamu = parameter.get("to");
-  const elemenNama = document.getElementById("sapaan-tamu");
 
-  if (elemenNama && namaTamu && namaTamu.trim() !== "") {
-    elemenNama.textContent = namaTamu.trim().slice(0, 100);
+<script>
+(function () {
+  function tampilkanNamaTamu() {
+    const parameter = new URLSearchParams(window.location.search);
+    const namaTamu = parameter.get("to");
+    const elemenNama = document.getElementById("sapaan-tamu");
+
+    if (elemenNama) {
+      elemenNama.textContent =
+        namaTamu && namaTamu.trim() !== ""
+          ? namaTamu.trim().slice(0, 100)
+          : "Bapak/Ibu/Saudara/i";
+    }
   }
-});
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tampilkanNamaTamu);
+  } else {
+    tampilkanNamaTamu();
+  }
+})();
 </script>
+
 
 <p style="
   color:#fff;
