@@ -333,9 +333,17 @@ margin:15px 0;">
 </div>
 <p style="margin-top:35px;">Kepada Yth.</p>
 
-<h3 id="sapaan-tamu" style=" color:#f5d58a; font-size:22px; margin:10px 0;">
-  Bapak/Ibu/Saudara/i
-</h3>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const parameter = new URLSearchParams(window.location.search);
+  const namaTamu = parameter.get("to");
+  const elemenNama = document.getElementById("sapaan-tamu");
+
+  if (elemenNama && namaTamu && namaTamu.trim() !== "") {
+    elemenNama.textContent = namaTamu.trim().slice(0, 100);
+  }
+});
+</script>
 
 <p style="
   color:#fff;
