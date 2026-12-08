@@ -843,14 +843,21 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 </script>
 
-<script>
-const parameter = new URLSearchParams(window.location.search);
-const namaTamu = parameter.get("to");
 
-if (namaTamu && namaTamu.trim() !== "") {
-  document.getElementById("nama-tamu").textContent =
-    namaTamu.trim().slice(0, 100);
-}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const parameter = new URLSearchParams(window.location.search);
+  const namaTamu = parameter.get("to");
+
+  const elemenNama = document.getElementById("nama-tamu");
+
+  if (elemenNama) {
+    elemenNama.textContent =
+      namaTamu && namaTamu.trim() !== ""
+        ? decodeURIComponent(namaTamu.replace(/\+/g, " ")).trim().slice(0, 100)
+        : "Bapak/Ibu/Saudara/i";
+  }
+});
 </script>
 
 <img
